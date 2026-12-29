@@ -29,6 +29,8 @@ nav:
       - Scenarios: synthdata/scenarios.md
       - Faults and labels: synthdata/faults.md
       - Outputs: synthdata/outputs.md
+      - Examples:
+          - EV Fleet Fault Classification: examples/fault-classifier.md
   - Log analyser:
       - Overview: log-analyser/index.md
       - Ingest: log-analyser/ingest.md
@@ -52,7 +54,3 @@ nav:
       - Contributing: contributing.md
       - Dependencies: dependencies.md
       - Security: security.md
-hooks:
-  - scripts/mkdocs_hooks.py
-not_in_nav: |
-  adr/0*.md

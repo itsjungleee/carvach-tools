@@ -58,6 +58,16 @@ data/
   dlt/V0001_<day>.dlt  head-unit and gateway DLT log
   demo.dbc             the demo DBC used for encoding
 ```
+**EV Fleet Fault Classification**
+
+An example Jupyter notebook demonstrates how to:
+- Generate reproducible synthetic EV fleet data.
+- Extract daily vehicle-level features.
+- Train a scikit-learn fault classifier.
+- Evaluate predictions using a confusion matrix.
+- Analyse vehicle-level early warnings before the first recorded symptom.
+
+See the [EV Fleet Fault Classification notebook](examples/fault-classifier.ipynb) and its [scenario configuration](examples/fault-classifier.yaml).
 
 **`cvlog`** commands:
 
