@@ -11,7 +11,7 @@ from carvach_synthdata.vehicles import PRESETS, resolve_vehicle
 
 def test_templates_load_and_roundtrip() -> None:
     names = list_templates()
-    assert {"city-ev", "highway-ev", "two-wheeler-fleet"} <= set(names)
+    assert {"city-ev", "highway-ev", "three-wheeler-fleet", "two-wheeler-fleet"} <= set(names)
     for name in names:
         sc = Scenario.from_dict(yaml.safe_load(template_text(name)))
         again = Scenario.from_dict(yaml.safe_load(sc.to_yaml()))
@@ -46,6 +46,17 @@ def test_name_required() -> None:
 def test_unknown_template() -> None:
     with pytest.raises(ScenarioError):
         template_text("nope")
+
+
+def test_three_wheeler_fleet_template() -> None:
+    sc = Scenario.from_dict(yaml.safe_load(template_text("three-wheeler-fleet")))
+    assert sc.name == "three-wheeler-fleet"
+    assert sc.vehicle_preset == "ev-3w"
+    assert sc.vehicle.mass_kg > PRESETS["ev-3w"].mass_kg
+    assert sc.ambient_mean_c >= 35.0
+    assert sc.fast_charge_kw > 0
+    assert set(sc.trip_mix) == {"city", "traffic_jam"}
+    assert {"lv_battery_decline", "brake_pad_wear", "cell_imbalance"} <= {f.type for f in sc.faults}
 
 
 def test_vehicle_overrides() -> None:

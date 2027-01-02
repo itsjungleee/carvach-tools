@@ -20,6 +20,7 @@ All notable changes to this project are recorded here. The format follows [Keep 
 - Fixed: unsigned 64-bit signals with the top bit set decoded as negative numbers; they now match cantools.
 - Benchmark for the dataset: two tasks (daily fault detection, early warning before the first DTC), fixed splits, a scoring script, rule and gradient-boosting baselines, and a starter notebook.
 - `bench/blog/`: the three lab benchmarks quoted in the CarVach engineering blog posts (Parquet storage layout, ClickHouse layout with embedded ClickHouse, cost of decoding once), with the result files from the run of 23 December 2026. They run on `cvsynth` data only.
+- `cvsynth`: `three-wheeler-fleet` scenario template using the `ev-3w` preset with a heavy payload, hot city stop-start duty, opportunity charging and three degradation faults (`lv_battery_decline`, `brake_pad_wear`, `cell_imbalance`).
 
 ## [0.1.0] - 2026-12-21
 

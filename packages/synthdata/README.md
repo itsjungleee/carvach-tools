@@ -23,7 +23,7 @@ Python 3.11 or later.
 ## Quick start
 
 ```bash
-cvsynth templates                                   # city-ev, highway-ev, two-wheeler-fleet
+cvsynth templates                                   # city-ev, highway-ev, three-wheeler-fleet, two-wheeler-fleet
 cvsynth new-scenario city-ev --out city.yaml        # editable YAML scenario
 cvsynth generate city.yaml --seed 42 --out data/    # 5 cars, 2 days, a few seconds
 cvsynth validate data/                              # integrity and physics checks

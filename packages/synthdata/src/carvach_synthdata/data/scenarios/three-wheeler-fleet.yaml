@@ -1,0 +1,36 @@
+# Synthetic scenario: electric three-wheelers on shared passenger or cargo routes.
+name: three-wheeler-fleet
+description: Loaded electric three-wheelers doing many short city trips with long idles and opportunity charging.
+start_date: 2027-01-04
+utc_offset_hours: 5.5
+vehicle:
+  preset: ev-3w
+  overrides:
+    mass_kg: 950          # laden mass with passengers or cargo payload
+fleet:
+  vehicles: 10
+  days: 2
+climate:
+  ambient_mean_c: 36
+  ambient_daily_swing_c: 10
+driving:
+  trips_per_day: [3, 4]
+  mix: {city: 0.6, traffic_jam: 0.4}
+  start_soc_pct: [30, 80]
+charging:
+  home_kw: 1.5
+  fast_kw: 3.3            # mid-day opportunity charging between trips
+  charge_below_soc_pct: 65
+outputs:
+  formats: [parquet, csv, vss]
+  log_vehicles: 0
+faults:
+  - type: lv_battery_decline
+    vehicles: 2
+    start_day: [0, 1]
+  - type: brake_pad_wear
+    vehicles: 2
+    start_day: [0, 1]
+  - type: cell_imbalance
+    vehicles: 2
+    start_day: [0, 1]

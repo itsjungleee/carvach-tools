@@ -11,6 +11,7 @@ cvsynth new-scenario city-ev --out scenarios/city.yaml
 |---|---|
 | `city-ev` | 5 cars, 2 days, hot congested city, CAN and DLT logs for 2 vehicles, all six fault types |
 | `highway-ev` | cars on longer highway trips, with a whole-bus CAN loss fault |
+| `three-wheeler-fleet` | loaded electric three-wheelers on hot city routes with long idles and opportunity charging, signals only (no logs) |
 | `two-wheeler-fleet` | electric scooters, signals only (no logs) |
 
 ## Fields

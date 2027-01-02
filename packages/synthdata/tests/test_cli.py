@@ -15,7 +15,9 @@ runner = CliRunner()
 
 def test_version_and_lists() -> None:
     assert __version__ in runner.invoke(app, ["--version"]).output
-    assert "city-ev" in runner.invoke(app, ["templates"]).output
+    templates_out = runner.invoke(app, ["templates"]).output
+    assert "city-ev" in templates_out
+    assert "three-wheeler-fleet" in templates_out
     assert "can_loss" in runner.invoke(app, ["faults"]).output
 
 
@@ -64,6 +66,22 @@ def test_explicit_vehicle_outside_fleet(tmp_path: Path) -> None:
     runner.invoke(app, ["new-scenario", "city-ev", "--out", str(sc)])
     res = runner.invoke(app, ["generate", str(sc), "--out", str(tmp_path / "o"), "--vehicles", "1"])
     assert res.exit_code == 2 and "not in this fleet" in res.output
+
+
+def test_three_wheeler_fleet_cli(tmp_path: Path) -> None:
+    sc = tmp_path / "three-wheeler.yaml"
+    res = runner.invoke(app, ["new-scenario", "three-wheeler-fleet", "--out", str(sc)])
+    assert res.exit_code == 0, res.output
+    out = tmp_path / "data"
+    res = runner.invoke(
+        app,
+        ["generate", str(sc), "--out", str(out), "--seed", "42", "--vehicles", "2", "--days", "1"],
+    )
+    assert res.exit_code == 0, res.output
+    assert (out / "signals.parquet").exists() and (out / "signals.csv").exists()
+    res = runner.invoke(app, ["validate", str(out)])
+    assert res.exit_code == 0, res.output
+    assert "PASS" in res.output
 
 
 def test_unknown_template(tmp_path: Path) -> None:
